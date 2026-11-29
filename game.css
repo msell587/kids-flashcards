@@ -505,22 +505,6 @@ body.big-screen .sheet-page img {
 }
 
 /* Big screen button on game pages: kept outside the parts that the big screen hides, so it can be used to exit */
-.big-screen-toggle {
-  text-align: center;
-  margin: 8px 0;
-}
-.big-screen-toggle button {
-  padding: 8px 18px;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--surface);
-  color: var(--word);
-  font-family: var(--font);
-  font-size: 16px;
-  font-weight: 800;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-}
 /* The "Well done" panel keeps a readable width on the big screen */
 body.big-screen .panel {
   width: min(92vw, 720px);

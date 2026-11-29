@@ -3,7 +3,6 @@
 //   parent (<body data-back="weather.html">, or document.body.dataset.back set by the page),
 //   or else to Home.
 //   "Home" at the top right, only on pages two or more steps away from Home.
-// The page's Big screen button, if it has one, moves up into the same bar.
 // Load it as the last script on the page, so any parent page set by the page's own script is known.
 (function pageNav() {
   const file = decodeURIComponent(location.pathname.split("/").pop() || "index.html");
@@ -38,15 +37,6 @@
 
   const end = document.createElement("div");
   end.className = "page-nav-end";
-
-  // The Big screen button joins the bar, so the game's own buttons are only about the game
-  const bigScreen = document.querySelector("[data-big-screen]");
-  if (bigScreen) {
-    const oldHolder = bigScreen.parentElement;
-    bigScreen.className = "nav-btn nav-quiet";
-    end.append(bigScreen);
-    if (oldHolder && oldHolder.children.length === 0 && !oldHolder.textContent.trim()) oldHolder.remove();
-  }
 
   if (!ONE_STEP_FROM_HOME.has(file)) {
     const home = document.createElement("a");
