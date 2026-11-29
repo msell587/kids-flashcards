@@ -6,6 +6,7 @@ let guessMode = false; // "Hide words": show the picture first, word on tap
 
 const card = document.querySelector(".card");
 const wordEl = document.getElementById("word");
+document.body.classList.add("flashcards"); // lets style.css size the card around the 🔊 button
 const topicKey = Object.keys(TOPICS).find(key => TOPICS[key].cards === cards);
 
 // The "well done" screen shown after the last card
@@ -240,12 +241,12 @@ function speakWord() {
   const stop = () => {
     if (turn !== speakingTurn) return;
     card.classList.remove("speaking");
-    speakButton.classList.remove("speaking");
+    if (speakButton) speakButton.classList.remove("speaking");
   };
   // Clear the slide-in so it doesn't replay when the wiggle stops
   card.classList.remove("slide-next", "slide-back");
   card.classList.add("speaking");
-  speakButton.classList.add("speaking");
+  if (speakButton) speakButton.classList.add("speaking");
   Voice.speak(deck[current].word, { onEnd: stop });
   setTimeout(stop, 3000); // in case the device never says it has finished
 }
@@ -303,28 +304,34 @@ guessButton.addEventListener("click", () => {
   showCard(0);
 });
 
-// Tapping the card in "Hide words" mode shows the word
+// Tapping the card in "Hide words" mode shows the word (and says it).
+// Otherwise, tapping the picture says the word, like the 🔊 button.
 card.addEventListener("click", (event) => {
-  if (!event.target.closest("button")) revealWord();
+  if (event.target.closest("button, a")) return;
+  if (card.classList.contains("hidden-word")) {
+    revealWord();
+  } else if (!finished && event.target.id === "picture") {
+    speakWord();
+  }
 });
 
 document.getElementById("voice-btn").addEventListener("click", () => Voice.openPicker());
 
-// Optional 🔊 button on the card; off unless the user switches it on, and remembered
+// The 🔊 button on the card: shown unless a teacher has switched it off in Options (saved as "0")
 const speakerButton = document.getElementById("speaker-btn");
 function setSpeakerButton(on) {
-  document.body.classList.toggle("show-speaker", on);
+  document.body.classList.toggle("hide-speaker", !on);
   speakerButton.setAttribute("aria-pressed", on);
   speakerButton.classList.toggle("on", on);
-  speakerButton.textContent = on ? "Speaker button: on" : "Speaker button";
+  speakerButton.textContent = on ? "Speaker button: on" : "Speaker button: off";
 }
 try {
-  setSpeakerButton(localStorage.getItem("show-speaker") === "1");
+  setSpeakerButton(localStorage.getItem("show-speaker") !== "0");
 } catch (error) {
-  setSpeakerButton(false);
+  setSpeakerButton(true);
 }
 speakerButton.addEventListener("click", () => {
-  const on = !document.body.classList.contains("show-speaker");
+  const on = document.body.classList.contains("hide-speaker");
   setSpeakerButton(on);
   try {
     localStorage.setItem("show-speaker", on ? "1" : "0");

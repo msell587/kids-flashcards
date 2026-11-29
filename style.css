@@ -74,16 +74,34 @@ button {
   cursor: pointer;
 }
 
+/* The 🔊 button: shown by default (a teacher can switch it off in Options), big enough to tap easily */
 .speak {
-  display: none; /* shown only when switched on in Options */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: absolute;
   bottom: 12px;
   right: 12px;
-  background-color: var(--border);
-  font-size: 22px;
-  padding: 8px 16px;
+  min-width: 64px;
+  min-height: 56px;
+  padding: 8px 18px;
   margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  background-color: var(--border);
+  border: 3px solid var(--surface);
   border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(36, 90, 131, 0.28);
+}
+
+/* Room at the bottom of the card, so the bigger 🔊 button never covers the sentence */
+body.flashcards:not(.hide-speaker) .card {
+  padding-bottom: 80px;
+}
+
+/* Tapping the picture says the word */
+body.flashcards .card #picture {
+  cursor: pointer;
 }
 
 /* Top bar: Home on the left, the topic in the middle, the teacher's guide on the right */
@@ -555,11 +573,8 @@ button:focus-visible,
 @keyframes move-bounce { 0%, 100% { transform: none; } 20% { transform: translateY(-22px) scale(1.04, 0.96); } 40% { transform: none; } 60% { transform: translateY(-22px); } 80% { transform: none; } }
 
 
-body.show-speaker .speak {
-  display: block;
-}
-
-body.show-speaker .card.hidden-word .speak {
+body.hide-speaker .speak,
+.card.hidden-word .speak {
   display: none;
 }
 
