@@ -16,7 +16,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: min(94vw, 520px);
+      width: min(94vw, 900px);
       margin: 8px auto 0 auto;
     }
     .print-setup h1 {
@@ -28,115 +28,84 @@
       color: var(--muted);
       text-align: center;
     }
-    .choice {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* The sheets for the chosen topic, one card each */
+    .sheets {
       width: 100%;
-      margin-top: 14px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: left;
-      box-sizing: border-box;
+      scroll-margin-top: 80px;
     }
-    .choice select {
-      width: 100%;
-      padding: 14px 52px 14px 22px;
-      border: 3px solid var(--word);
-      border-radius: 999px;
-      background-color: #fff;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' stroke='%232f6f9f' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 22px center;
-      -webkit-appearance: none;
-      appearance: none;
-      box-shadow: var(--shadow);
-      font-family: var(--font);
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--word-dark);
-      cursor: pointer;
-    }
-    .choice select:focus-visible {
-      outline: 4px solid var(--word);
-      outline-offset: 3px;
-    }
-    .choice select:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
-    /* The chosen printable, shown as a card */
-    .sheet-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-      margin-top: 20px;
-      padding: 22px;
-      box-sizing: border-box;
-      border-radius: 28px;
-      background-color: var(--surface);
-      color: var(--word-dark);
-      box-shadow: var(--shadow-lift);
-      text-align: center;
-    }
-    .sheet-card[hidden] {
+    .sheets[hidden] {
       display: none;
     }
-    .sheet-card .sheet-topic {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--muted);
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      width: 100%;
     }
-    .sheet-card h2 {
-      margin: 0;
-      font-size: 28px;
+    .sheet-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 10px 14px 10px;
+      border-radius: 22px;
+      background-color: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--word-dark);
+      text-align: center;
+    }
+    .sheet-item h3 {
+      margin: 2px 0 0 0;
+      font-size: 18px;
       font-weight: 800;
     }
-    .sheet-card p.sheet-note {
+    .sheet-item p {
       margin: 0;
-      font-size: 17px;
+      font-size: 15px;
       color: var(--muted);
     }
     .sheet-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
     }
     .sheet-actions a {
-      padding: 12px 22px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+      padding: 8px 20px;
+      border: 3px solid var(--word);
       border-radius: 999px;
       background-color: var(--word);
       color: #fff;
       font-family: var(--font);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       text-decoration: none;
-      box-shadow: var(--shadow);
     }
     .sheet-actions a.secondary {
       background-color: #fff;
       color: var(--word);
-      border: 3px solid var(--word);
     }
-    .sheet-actions a:hover {
-      box-shadow: var(--shadow-lift);
+    .sheet-actions a:focus-visible {
+      outline: 3px solid var(--word);
+      outline-offset: 3px;
     }
-    .empty-note {
-      margin: 18px 0 0 0;
-      font-size: 17px;
-      color: var(--muted);
-      text-align: center;
+    @media (max-width: 500px) {
+      .sheet-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .sheet-item h3 {
+        font-size: 16px;
+      }
+      .sheet-actions a {
+        padding: 8px 14px;
+        font-size: 16px;
+      }
     }
   </style>
 </head>
@@ -146,20 +115,12 @@
     <div class="print-setup">
       <div class="big-emoji">🖨️</div>
       <h1>Printables</h1>
-      <p>Choose a topic, then choose a sheet to download or print.</p>
-
-      <label class="choice">Topic
-        <select id="topic-select"></select>
-      </label>
-      <label class="choice">Printable
-        <select id="sheet-select" disabled></select>
-      </label>
-
-      <section class="sheet-card" id="sheet-card" hidden>
-        <p class="sheet-topic" id="sheet-topic"></p>
-        <h2 id="sheet-title"></h2>
-        <p class="sheet-note" id="sheet-note"></p>
-        <nav class="sheet-actions" id="sheet-actions"></nav>
+      <p>Choose a topic, then a sheet to open or print.</p>
+      <h2 class="pick-heading" id="topic-heading">Choose a topic</h2>
+      <div class="pick-grid" id="topic-grid" role="group" aria-labelledby="topic-heading"></div>
+      <section class="sheets" id="sheets" aria-labelledby="sheets-heading" hidden>
+        <h2 class="pick-heading" id="sheets-heading" tabindex="-1"></h2>
+        <div class="sheet-grid" id="sheet-grid"></div>
       </section>
     </div>
   </main>
@@ -167,10 +128,11 @@
     import { isGatedSheet } from "./sheet-access.js";
     window.isGatedSheet = isGatedSheet;
   </script>
+  <script src="topic-picker.js"></script>
   <script>
     // Every printable sheet, grouped by topic. "file" is in printables/worksheets/.
     const SHEET_GROUPS = [
-      { title: "Feelings", sheets: [
+      { key: "feelings", title: "Feelings", sheets: [
         { title: "Basic Emotions", file: "basic-emotions.pdf", note: "Learn and match the basic feelings, 1 page." },
         { title: "Matching Emotions", file: "matching-emotions.pdf" },
         { title: "SEL Emotions", file: "sel-emotions.pdf" },
@@ -178,115 +140,143 @@
         { title: "Feelings Colouring Page", file: "feelings-colouring.pdf", note: "Six cartoon faces on one A4 page: happy, sad, angry, scared, surprised and sleepy." },
         { title: "Feelings Colouring Page: Boxes", file: "feelings-colouring-boxes.pdf", note: "Twelve cartoon faces in boxes, with big expressions, on one A4 page." }
       ] },
-      { title: "Insects and Bugs", sheets: [
+      { key: "explorers", title: "Insects and Bugs", sheets: [
         { title: "Insects and Bugs Colouring", file: "animal-explorers-colouring.pdf", note: "Eleven cartoon insects and bugs on one A4 page." }
       ] },
-      { title: "Shapes", sheets: [
+      { key: "shapes", title: "Shapes", sheets: [
         { title: "Tracing Shapes", file: "tracing-shapes.pdf", note: "Trace and match the shapes, 6 pages." },
         { title: "Simple Shapes Tracing", file: "simple-shapes-tracing.pdf" },
         { title: "Shapes Maths Games", file: "shapes-math-games.pdf" },
         { title: "Shape Patterns", file: "shape-patterns.pdf" }
       ] },
-      { title: "Letters and writing", sheets: [
+      { id: "letters", icon: "✏️", title: "Letters and writing", sheets: [
         { title: "Trace the Letter", file: "trace-the-letter.pdf", note: "Letter tracing practice, 26 pages." },
         { title: "Pre-Writing Tracing", file: "pre-writing-tracing.pdf" }
       ] },
-      { title: "Seasons", sheets: [
+      { key: "seasons", title: "Seasons", sheets: [
         { title: "Spring colouring", path: "images/coloring-sheets/spring.pdf" },
         { title: "Summer colouring", path: "images/coloring-sheets/summer.pdf" },
         { title: "Autumn colouring", path: "images/coloring-sheets/autumn.pdf" },
         { title: "Winter colouring", path: "images/coloring-sheets/winter.pdf" }
       ] },
-      { title: "Weather", sheets: [
+      { key: "weather", title: "Weather", sheets: [
         { title: "Weather colouring", path: "images/coloring-sheets/weather.pdf" }
       ] },
-      { title: "Parts of the House", sheets: [
+      { key: "house", title: "Parts of the House", sheets: [
         { title: "My House colouring", path: "images/coloring-sheets/my house.pdf" },
         { title: "House colouring sheet", path: "images/coloring-sheets/house-colouring.pdf" }
       ] },
-      { title: "City", sheets: [
+      { key: "city", title: "City", sheets: [
         { title: "City colouring", path: "images/coloring-sheets/city.pdf" },
         { title: "My City colouring", path: "images/coloring-sheets/my-city-colouring.pdf" }
       ] },
-      { title: "Christmas", sheets: [
+      { key: "christmas", title: "Christmas", sheets: [
         { title: "Christmas colouring", path: "images/coloring-sheets/christmas.pdf" }
       ] },
-      { title: "My Garden", sheets: [
+      { key: "garden", title: "My Garden", sheets: [
         { title: "My Little Garden colouring", path: "images/coloring-sheets/my little garden.pdf" }
       ] },
-      { title: "Animals", sheets: [
+      { key: "animals", title: "Animals", sheets: [
         { title: "Animals colouring", path: "images/coloring-sheets/animals.pdf" },
         { title: "On the Farm Colouring", file: "on-the-farm-colouring.pdf" }
       ] },
-      { title: "Opposites", sheets: [
+      { key: "opposites", title: "Opposites", sheets: [
         { title: "Opposites colouring", path: "images/coloring-sheets/opposites.pdf", note: "Ten pairs of opposites on one A4 page." }
       ] },
-      { title: "Transport", sheets: [
+      { key: "transport", title: "Transport", sheets: [
         { title: "On the Move colouring", path: "images/coloring-sheets/on-the-move.pdf", note: "Eleven vehicles on one A4 page." }
       ] },
-      { title: "Professions", sheets: [
+      { key: "community", title: "Professions", sheets: [
         { title: "Community Helpers colouring", path: "images/coloring-sheets/community-helpers.pdf", note: "Twelve community helpers on one A4 page." },
         { title: "I Spy Community Helpers", path: "images/coloring-sheets/ispy-community-helpers.pdf", note: "Find and count 320 helpers on one A4 page." }
       ] },
-      { title: "Sea Creatures", sheets: [
+      { key: "undersea", title: "Sea Creatures", sheets: [
         { title: "Under the Sea colouring", path: "images/coloring-sheets/under-the-sea.pdf", note: "Sea animals to colour on one A4 page." }
       ] },
-      { title: "Toy Makers I Spy", sheets: [
+      { key: "toys", title: "Toys and Sports", sheets: [
         { title: "I Spy Toys", path: "images/coloring-sheets/toy-i-spy.pdf", note: "Find and count 96 toys on one A4 page." }
       ] },
-      { title: "Colouring and matching", sheets: [
+      { id: "colouring-matching", icon: "🖍️", title: "Colouring and matching", sheets: [
         { title: "Simple Colouring", file: "simple-colouring.pdf" },
         { title: "Matching Exercise", file: "matching-exercise.pdf" }
       ] }
     ];
 
-    const topicSelect = document.getElementById("topic-select");
-    const sheetSelect = document.getElementById("sheet-select");
-    const sheetCard = document.getElementById("sheet-card");
-
-    // Topic dropdown first; nothing is shown until a topic is picked
-    topicSelect.innerHTML = '<option value="">Choose a topic…</option>' +
-      SHEET_GROUPS.map((group, i) => `<option value="${i}">${group.title}</option>`).join("");
-
-    function fillSheets(groupIndex) {
-      sheetCard.hidden = true;
-      if (groupIndex === "") {
-        sheetSelect.disabled = true;
-        sheetSelect.innerHTML = "";
-        return;
-      }
-      const group = SHEET_GROUPS[groupIndex];
-      sheetSelect.innerHTML = '<option value="">Choose a printable…</option>' +
-        group.sheets.map((sheet, i) => `<option value="${i}">${sheet.title}</option>`).join("");
-      sheetSelect.disabled = false;
+    // Picture previews of the colouring sheets that have one; other sheets get an icon
+    const SHEET_PREVIEWS = {
+      "images/coloring-sheets/animals.pdf": "images/coloring-sheets/animals.webp",
+      "images/coloring-sheets/autumn.pdf": "images/coloring-sheets/autumn.png",
+      "images/coloring-sheets/christmas.pdf": "images/coloring-sheets/christmas.webp",
+      "images/coloring-sheets/city.pdf": "images/coloring-sheets/city.webp",
+      "images/coloring-sheets/my house.pdf": "images/coloring-sheets/my-house.webp",
+      "images/coloring-sheets/my little garden.pdf": "images/coloring-sheets/my-little-garden.webp",
+      "images/coloring-sheets/spring.pdf": "images/coloring-sheets/spring.png",
+      "images/coloring-sheets/summer.pdf": "images/coloring-sheets/summer.png",
+      "images/coloring-sheets/weather.pdf": "images/coloring-sheets/weather.png",
+      "images/coloring-sheets/winter.pdf": "images/coloring-sheets/winter.png"
+    };
+    function sheetIcon(title) {
+      if (/colou?r/i.test(title)) return "🖍️";
+      if (/trac/i.test(title)) return "✏️";
+      if (/match/i.test(title)) return "🧩";
+      if (/i spy/i.test(title)) return "🔍";
+      if (/emotion|feeling/i.test(title)) return "😊";
+      if (/shape|maths|pattern/i.test(title)) return "🔺";
+      return "📄";
     }
 
-    function showSheet(groupIndex, sheetIndex) {
-      const group = SHEET_GROUPS[groupIndex];
-      const sheet = group.sheets[sheetIndex];
+    // Topics in the same order as the home page; groups that are not topics come last
+    const homeOrder = Object.keys(TOPIC_PICTURES);
+    const groups = SHEET_GROUPS.map(group => ({ ...group, id: group.key || group.id }))
+      .sort((a, b) => (a.key ? homeOrder.indexOf(a.key) : 99) - (b.key ? homeOrder.indexOf(b.key) : 99));
+
+    const topicGrid = document.getElementById("topic-grid");
+    const sheets = document.getElementById("sheets");
+    const sheetsHeading = document.getElementById("sheets-heading");
+    const sheetGrid = document.getElementById("sheet-grid");
+    const esc = TopicPicker.escapeHtml;
+
+    function sheetCard(sheet) {
       const file = sheet.path || "printables/worksheets/" + sheet.file;
       const viewer = "pdf-view.html?file=" + encodeURIComponent(file) + "&name=" + encodeURIComponent(sheet.title + ".pdf");
-      document.getElementById("sheet-topic").textContent = group.title;
-      document.getElementById("sheet-title").textContent = sheet.title;
-      document.getElementById("sheet-note").textContent = sheet.note || "";
-      document.getElementById("sheet-note").hidden = !sheet.note;
       // Open shows the sheet on screen (it can be downloaded from there); Print opens the PDF ready to print.
       // Coloring sheets come from the Apps Script, not from this site, so their Print link also goes through the viewer.
       const printHref = window.isGatedSheet && window.isGatedSheet(file) ? viewer : encodeURI(file);
-      document.getElementById("sheet-actions").innerHTML =
-        `<a href="${viewer}">Open</a>` +
-        `<a class="secondary" href="${printHref}" target="_blank" rel="noopener">Print</a>`;
-      sheetCard.hidden = false;
+      const preview = SHEET_PREVIEWS[file];
+      return `<article class="sheet-item">` +
+        TopicPicker.art(preview ? { picture: preview } : { icon: sheetIcon(sheet.title) }) +
+        `<h3>${esc(sheet.title)}</h3>` +
+        (sheet.note ? `<p>${esc(sheet.note)}</p>` : "") +
+        `<div class="sheet-actions">` +
+          `<a href="${viewer}">Open<span class="visually-hidden"> ${esc(sheet.title)}</span></a>` +
+          `<a class="secondary" href="${printHref}" target="_blank" rel="noopener">Print<span class="visually-hidden"> ${esc(sheet.title)}</span></a>` +
+        `</div></article>`;
     }
 
+    // Choosing a topic shows its sheets underneath; nothing is shown until a topic is picked
+    function chooseTopic(id, moveFocus) {
+      const group = groups.find(g => g.id === id);
+      if (!group) return;
+      TopicPicker.mark(topicGrid, id);
+      sheetsHeading.textContent = "Printables for " + group.title;
+      sheetGrid.innerHTML = group.sheets.map(sheetCard).join("");
+      history.replaceState(null, "", "?topic=" + encodeURIComponent(id));
+      if (moveFocus) TopicPicker.reveal(sheets, sheetsHeading);
+      else TopicPicker.show(sheets);
+    }
 
-    topicSelect.addEventListener("change", () => fillSheets(topicSelect.value));
-    sheetSelect.addEventListener("change", () => {
-      if (sheetSelect.value === "") {
-        sheetCard.hidden = true;
-      } else {
-        showSheet(topicSelect.value, sheetSelect.value);
-      }
+    TopicPicker.topics(topicGrid, groups.map(group => ({
+      id: group.id,
+      title: group.title,
+      picture: TOPIC_PICTURES[group.key],
+      icon: group.icon
+    })), id => chooseTopic(id, true));
+
+    // A link such as printables.html?topic=seasons opens with that topic chosen.
+    // Wait for the page to finish loading, so the colouring-sheet rule (sheet-access.js) is ready.
+    document.addEventListener("DOMContentLoaded", () => {
+      const wanted = new URLSearchParams(location.search).get("topic");
+      if (wanted) chooseTopic(wanted, false);
     });
   </script>
   <script src="nav.js"></script>

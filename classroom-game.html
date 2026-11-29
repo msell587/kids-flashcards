@@ -11,25 +11,6 @@
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="game.css">
   <style>
-    /* More games: the other games for the topic, listed under the Class Game setup */
-    .more-games {
-      margin: 8px auto 12px auto;
-      padding: 12px;
-      border-radius: 22px;
-      background-color: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .more-games h2 {
-      margin: 0 0 8px 0;
-      font-size: 18px;
-      color: var(--word-dark);
-    }
-    .more-games-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
     /* The setup screen is kept small, so the games are the first thing seen */
     .setup-emoji {
       font-size: 44px;
@@ -209,44 +190,18 @@
     .setup-form[hidden] {
       display: none;
     }
-    .topic-choice {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-      max-width: 360px;
-      margin: 14px auto 0 auto;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-align: left;
+    /* The setup panel is wider, so the topic and game cards fit */
+    #setup {
+      width: min(94vw, 860px);
+      max-width: 860px;
       box-sizing: border-box;
     }
-    .topic-choice select {
+    .game-choices {
       width: 100%;
-      padding: 14px 52px 14px 22px;
-      border: 3px solid var(--word);
-      border-radius: 999px;
-      background-color: #fff;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' stroke='%232f6f9f' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 22px center;
-      -webkit-appearance: none;
-      appearance: none;
-      box-shadow: var(--shadow);
-      font-family: var(--font);
-      font-size: 20px;
-      font-weight: 800;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--word-dark);
-      cursor: pointer;
+      scroll-margin-top: 80px;
     }
-    .topic-choice select:focus-visible {
-      outline: 4px solid var(--word);
-      outline-offset: 3px;
+    .game-choices[hidden] {
+      display: none;
     }
     .setup-form input {
       padding: 10px 12px;
@@ -264,12 +219,12 @@
       <div class="setup-emoji">🏆</div>
       <h1 id="game-title">Class Game</h1>
       <p>Two teams. Show a picture, the class says the word, and the first team to say it gets a point.</p>
-      <label class="topic-choice">Topic
-        <select id="topic-select"></select>
-      </label>
-      <label class="topic-choice">Game
-        <select id="game-select"></select>
-      </label>
+      <h2 class="pick-heading" id="topic-heading">Choose a topic</h2>
+      <div class="pick-grid" id="topic-grid" role="group" aria-labelledby="topic-heading"></div>
+      <section class="game-choices" id="game-choices" aria-labelledby="games-heading" hidden>
+        <h2 class="pick-heading" id="games-heading" tabindex="-1"></h2>
+        <div class="pick-grid" id="game-grid"></div>
+      </section>
       <form class="setup-form" id="setup-form" hidden>
         <h2 class="team-title">Team Challenge</h2>
         <label>Team 1 name <input id="team-a" value="Team Sun" maxlength="20"></label>
@@ -317,10 +272,11 @@
 
   <script src="topics.js"></script>
   <script src="voice.js"></script>
+  <script src="topic-picker.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
-    let topicKey = TOPICS[params.get("topic")] ? params.get("topic") : "animals";
-    let topic = TOPICS[topicKey];
+    let topicKey = TOPICS[params.get("topic")] ? params.get("topic") : null;
+    let topic = topicKey ? TOPICS[topicKey] : null;
     const canSpeak = Voice.supported;
 
     // Other games for each topic, shown under the Class Game setup
@@ -430,48 +386,66 @@
         { name: "It Is Snowy. I Am ___", href: "weather-feelings-game.html?game=weather" }
       ]
     };
-    const gameSelect = document.getElementById("game-select");
-    const topicSelect = document.getElementById("topic-select");
+    const topicGrid = document.getElementById("topic-grid");
+    const gameGrid = document.getElementById("game-grid");
+    const gameChoices = document.getElementById("game-choices");
+    const gamesHeading = document.getElementById("games-heading");
     const setupForm = document.getElementById("setup-form");
 
-    // Fill the game dropdown for the chosen topic. It starts on "Choose a game…",
-    // so nothing runs until the teacher picks one.
-    function fillGames() {
-      const gameOptions = [
-        { value: "", label: "Choose a game…" },
-        { value: "team", label: "🏆 Team Challenge" },
-        ...(TOPIC_GAMES[topicKey] || []).map(game => ({ value: game.href, label: game.name }))
+    // An icon for each kind of game, shown on its card
+    function gameIcon(href) {
+      const icons = [
+        [/game=spanish/, "🗣️"], [/game=which|find/, "👆"], [/game=what/, "❓"],
+        [/guess/, "🔍"], [/sort|season-game/, "🗂️"], [/quiz/, "❔"], [/memory/, "🧠"],
+        [/hot-cold/, "🌡️"], [/clothes/, "🧥"], [/weather-feelings/, "😊"], [/weather-sentence/, "☀️"],
+        [/food/, "🍎"], [/on-the-move/, "🚗"], [/community/, "👩‍🚒"], [/animals-game/, "🐾"],
+        [/days/, "📅"], [/undersea/, "🐠"], [/toys/, "🧸"], [/insect-or-bug/, "🐞"], [/what-can-it-do/, "🏃"]
       ];
-      gameSelect.innerHTML = gameOptions.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
+      const found = icons.find(([pattern]) => pattern.test(href));
+      return found ? found[1] : "🎲";
+    }
+
+    // Game cards for the chosen topic: Team Challenge runs on this page, the others open their own page
+    function fillGames() {
+      gameGrid.innerHTML =
+        `<button type="button" class="pick-card" data-id="team" aria-pressed="false">` +
+        `${TopicPicker.art({ icon: "🏆" })}<span class="pick-name">Team Challenge</span></button>` +
+        (TOPIC_GAMES[topicKey] || []).map(game =>
+          `<a class="pick-card" href="${game.href}">${TopicPicker.art({ icon: gameIcon(game.href) })}` +
+          `<span class="pick-name">${TopicPicker.escapeHtml(game.name)}</span></a>`
+        ).join("");
       setupForm.hidden = true;
     }
+    gameGrid.addEventListener("click", event => {
+      if (!event.target.closest('[data-id="team"]')) return;
+      TopicPicker.mark(gameGrid, "team");
+      setupForm.hidden = false;
+      document.getElementById("team-a").focus();
+    });
+    TopicPicker.arrowKeys(gameGrid);
 
-    // Change the topic on this page, without reloading it
-    function setTopic(key) {
+    // Choose the topic on this page, without reloading it
+    function setTopic(key, moveFocus) {
       topicKey = key;
       topic = TOPICS[key];
-      topicSelect.value = key;
+      TopicPicker.mark(topicGrid, key);
       document.title = topic.title + " · Class Game";
       document.getElementById("game-title").textContent = topic.title + " Class Game";
+      gamesHeading.textContent = "Games for " + topic.title;
       history.replaceState(null, "", "?topic=" + key);
       fillGames();
+      if (moveFocus) TopicPicker.reveal(gameChoices, gamesHeading);
+      else TopicPicker.show(gameChoices);
     }
 
-    // Team Challenge runs here; the other games open their own page
-    gameSelect.addEventListener("change", () => {
-      if (gameSelect.value === "team") {
-        setupForm.hidden = false;
-      } else if (gameSelect.value) {
-        location.href = gameSelect.value;
-      }
-    });
-
-    // Pick any topic from the list; the page then shows that topic's games and cards
-    topicSelect.innerHTML = Object.keys(TOPICS).map(key =>
-      `<option value="${key}">${TOPICS[key].title}</option>`
-    ).join("");
-    topicSelect.addEventListener("change", () => setTopic(topicSelect.value));
-    setTopic(topicKey);
+    // Topic cards, with the same pictures as the home page. Nothing is chosen until the teacher picks one,
+    // unless the address names a topic (for example from a topic's Teacher's Corner).
+    TopicPicker.topics(topicGrid, Object.keys(TOPICS).map(key => ({
+      id: key,
+      title: TOPICS[key].title,
+      picture: TOPIC_PICTURES[key]
+    })), key => setTopic(key, true));
+    if (topicKey) setTopic(topicKey, false);
 
     const $ = id => document.getElementById(id);
     let names = ["", ""];

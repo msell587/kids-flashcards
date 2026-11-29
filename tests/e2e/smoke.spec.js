@@ -19,6 +19,6 @@ test("the Animals Farm filter shows only farm animals", async ({ page }) => {
 
 test("the printables page lists the colouring sheets for a topic", async ({ page }) => {
   await page.goto("/printables.html");
-  await page.locator("#topic-select").selectOption({ label: "Parts of the House" });
-  await expect(page.locator("#sheet-select option", { hasText: "House colouring sheet" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Parts of the House" }).click();
+  await expect(page.locator(".sheet-item h3", { hasText: "House colouring sheet" })).toHaveCount(1);
 });
