@@ -237,7 +237,7 @@ const TOPICS = {
     ]
   },
   transport: {
-    title: "Modes of Transportation",
+    title: "Transport",
     page: "transport.html",
     // Vehicles for the grammar lessons: singular and plural, this and that, its and they're (see the teacher guide)
     // "plural" is the plural word; "size" (small, medium, big), "speed" (slow, fast) and "wheels" are used by the On the Move games
@@ -663,7 +663,7 @@ const EXAMPLES = {
     "April": "Easter is often in April.",
     "May": "Mother’s Day is in May.",
     "June": "Father’s Day is in June.",
-    "July": "Many families go on vacation in July.",
+    "July": "Many families go on holiday in July.",
     "August": "Summer holidays are in August.",
     "September": "Back to school is in September.",
     "October": "Halloween is in October.",

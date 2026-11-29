@@ -827,3 +827,21 @@ input[type="text"]:focus-visible {
   padding: 8px 0;
   box-sizing: border-box;
 }
+
+/* Links inside the How to use steps (the Print page link): the app's own colours, not browser blue */
+.howto a {
+  color: var(--word);
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.howto a:hover {
+  color: var(--word-dark);
+}
+
+.howto a:focus-visible {
+  outline: 3px solid var(--word);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
