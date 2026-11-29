@@ -233,8 +233,10 @@
     async function openPublicSheet() {
       try {
         const response = await fetch(encodeURI(file), { method: "HEAD" });
-        if (!response.ok) {
-          showProblem(response.status === 404 ? "missing" : "broken");
+        // Some servers answer a missing file with a page (status 200), so check it really is a PDF
+        const isPdf = /pdf/i.test(response.headers.get("content-type") || "");
+        if (!response.ok || !isPdf) {
+          showProblem(response.ok || response.status === 404 ? "missing" : "broken");
           return;
         }
         showSheet(encodeURI(file));
