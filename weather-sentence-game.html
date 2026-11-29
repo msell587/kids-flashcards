@@ -161,7 +161,7 @@
     body.big-screen .pic-btn.far img { width: min(380px, 60vw); height: auto; }
   </style>
 </head>
-<body>
+<body data-back="weather.html">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <div class="panel" id="setup">
@@ -188,8 +188,6 @@
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
     <nav class="links">
-      <a class="link-btn" id="back-btn" href="weather.html">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
       <button type="button" class="link-btn" id="big-row" data-big-screen hidden>Big screen</button>
     </nav>
   </main>
@@ -330,7 +328,7 @@
     });
     $("next-btn").addEventListener("click", nextQuestion);
     $("again-btn").addEventListener("click", () => show("setup"));
-    backToPrevious($("back-btn"));
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>

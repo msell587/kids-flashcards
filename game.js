@@ -13,7 +13,7 @@ let answered = false;
 
 document.title = topic.title + " · Listening Game";
 document.getElementById("game-title").textContent = topic.title + " Listening Game";
-document.getElementById("cards-link").href = encodeURI(topic.page);
+document.body.dataset.back = encodeURI(topic.page); // Back falls back to this topic's flashcards
 
 function show(id) {
   for (const panel of ["start", "play", "end"]) {

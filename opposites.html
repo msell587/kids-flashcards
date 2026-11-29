@@ -126,7 +126,6 @@
 <body>
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <nav class="topbar">
-    <a class="home" href="index.html">Home</a>
     <span class="topic-title">Opposites</span>
   </nav>
   <div class="card">
@@ -146,7 +145,7 @@
     <button type="button" class="pair-say" id="say-btn">🔊 Say the pair</button>
   </div>
   <div class="nav-buttons">
-    <button class="secondary" onclick="prevPair()">Back</button>
+    <button class="secondary" onclick="prevPair()">Previous</button>
     <p id="counter"></p>
     <button onclick="nextPair()">Next</button>
   </div>
@@ -201,5 +200,6 @@
     show();
   </script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

@@ -174,7 +174,7 @@
     }
   </style>
 </head>
-<body>
+<body data-back="teacher.html?topic=weather">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <h1 class="page-title">My weather this week</h1>
@@ -203,10 +203,6 @@
       <button type="button" data-big-screen>Big screen</button>
       <a class="pdf-link" href="pdf-view.html?file=printables%2Fweather-chart.pdf&name=Weather%20chart%20A4.pdf">Download PDF</a>
     </div>
-    <nav class="links">
-      <a class="link-btn" id="back-btn" href="teacher.html?topic=weather">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
-    </nav>
   </main>
   <script src="topics.js"></script>
   <script>
@@ -238,15 +234,9 @@
 
     document.getElementById("print-btn").addEventListener("click", () => window.print());
 
-    // Back returns to the page the teacher came from, not to Home
-    document.getElementById("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
   </script>
   <script src="bigscreen.js"></script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

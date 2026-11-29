@@ -156,7 +156,7 @@
     }
   </style>
 </head>
-<body>
+<body data-back="teacher.html?topic=garden">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <div class="panel" id="setup">
@@ -184,8 +184,6 @@
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
     <nav class="links">
-      <a class="link-btn" id="back-btn" href="teacher.html?topic=garden">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
       <button type="button" class="link-btn" id="big-row" data-big-screen hidden>Big screen</button>
     </nav>
   </main>
@@ -352,13 +350,8 @@
       const button = event.target.closest("button[data-answer]");
       if (button && !button.disabled) checkAnswer(button.dataset.answer, button);
     });
-    $("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
   </script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

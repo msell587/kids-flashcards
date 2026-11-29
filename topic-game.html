@@ -189,8 +189,6 @@
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
     <nav class="links">
-      <a class="link-btn" id="back-btn" href="index.html">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
       <button type="button" class="link-btn" id="big-row" data-big-screen hidden>Big screen</button>
     </nav>
   </main>
@@ -224,7 +222,7 @@
 
     document.title = topic.title + " Game";
     $("game-title").textContent = topic.title + " Game";
-    $("back-btn").href = topic.page;
+    document.body.dataset.back = topic.page;
 
     function show(id) {
       for (const panel of ["setup", "play", "end"]) {
@@ -359,7 +357,7 @@
     }
     $("next-btn").addEventListener("click", nextQuestion);
     $("again-btn").addEventListener("click", () => show("setup"));
-    backToPrevious($("back-btn"));
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>

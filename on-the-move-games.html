@@ -175,7 +175,7 @@
     body.big-screen .pic-btn.big img { width: min(640px, 92vw); height: auto; }
   </style>
 </head>
-<body>
+<body data-back="teacher.html?topic=transport">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <div class="panel" id="setup">
@@ -205,8 +205,6 @@
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
     <nav class="links">
-      <a class="link-btn" id="back-btn" href="teacher.html?topic=transport">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
       <button type="button" class="link-btn" id="big-row" data-big-screen hidden>Big screen</button>
     </nav>
   </main>
@@ -408,8 +406,8 @@
       if (button && !button.disabled) checkAnswer(button.dataset.answer, button);
     });
     // Back returns to the page the child came from, not always the topic page
-    backToPrevious($("back-btn"));
   </script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

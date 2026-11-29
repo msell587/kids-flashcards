@@ -126,7 +126,7 @@
     }
   </style>
 </head>
-<body>
+<body data-back="teacher.html?topic=weather">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <p class="big-screen-toggle"><button type="button" data-big-screen>Big screen</button></p>
@@ -158,10 +158,6 @@
       <button class="big-btn" id="again-btn">Play again</button>
     </div>
 
-    <nav class="links">
-      <a class="link-btn" id="back-btn" href="teacher.html?topic=weather">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
-    </nav>
   </main>
 
   <script src="topics.js"></script>
@@ -306,15 +302,9 @@
     document.getElementById("start-btn").addEventListener("click", startGame);
     document.getElementById("again-btn").addEventListener("click", startGame);
 
-    // Back returns to the page the teacher came from, not to Home
-    document.getElementById("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
   </script>
   <script src="bigscreen.js"></script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

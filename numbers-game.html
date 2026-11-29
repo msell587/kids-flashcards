@@ -73,7 +73,7 @@
     }
   </style>
 </head>
-<body>
+<body data-back="numbers.html">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <p class="big-screen-toggle"><button type="button" data-big-screen>Big screen</button></p>
@@ -97,10 +97,6 @@
       <p id="end-message"></p>
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
-    <nav class="links">
-      <a class="link-btn" id="back-btn" href="numbers.html">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
-    </nav>
   </main>
   <script src="voice.js"></script>
   <script src="bigscreen.js"></script>
@@ -192,13 +188,8 @@
     $("again-btn").addEventListener("click", startGame);
     $("numbers").addEventListener("click", choose);
     $("next-btn").addEventListener("click", nextRound);
-    $("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
   </script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

@@ -320,9 +320,7 @@
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <nav class="topbar">
-      <a class="home" href="index.html">Home</a>
       <span class="topic-title" id="topic-title"></span>
-      <a class="teacher-link" id="back-link" href="index.html">Back</a>
     </nav>
 
     <h1 class="page-title" id="page-title">Colouring</h1>
@@ -380,14 +378,7 @@
       ? scene.title + " colouring sheet"
       : scene.title + " Colouring";
     document.getElementById("print-title").textContent = scene.title + " colouring";
-    document.getElementById("back-link").href = sheetMode ? "teacher.html?topic=" + topicKey : topic.page;
-    // Back returns to the page the teacher came from, not to Home
-    document.getElementById("back-link").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
+    document.body.dataset.back = sheetMode ? "teacher.html?topic=" + topicKey : topic.page;
 
     // Draw the picture: one group per tappable region, then the details on top
     const svg = document.getElementById("scene");
@@ -495,5 +486,6 @@
   </script>
   <script src="bigscreen.js"></script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

@@ -128,7 +128,7 @@
     }
   </style>
 </head>
-<body>
+<body data-back="insects.html">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <p class="big-screen-toggle"><button type="button" data-big-screen>Big screen</button></p>
@@ -155,10 +155,6 @@
       <p id="end-message"></p>
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
-    <nav class="links">
-      <a class="link-btn" id="back-btn" href="insects.html">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
-    </nav>
   </main>
   <script src="topics.js"></script>
   <script src="voice.js"></script>
@@ -256,14 +252,8 @@
     $("insect-btn").addEventListener("click", () => choose(true));
     $("bug-btn").addEventListener("click", () => choose(false));
     $("next-btn").addEventListener("click", nextCard);
-    // Back returns to the page the child came from, not always the topic page
-    $("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
   </script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

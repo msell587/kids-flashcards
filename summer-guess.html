@@ -136,7 +136,7 @@
     }
   </style>
 </head>
-<body>
+<body data-back="teacher.html?topic=seasons">
   <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main>
     <div class="panel" id="setup">
@@ -177,10 +177,6 @@
       <p id="end-message">You guessed all the summer pictures.</p>
       <button class="big-btn" id="again-btn" type="button">Play again</button>
     </div>
-    <nav class="links">
-      <a class="link-btn" id="back-btn" href="teacher.html?topic=seasons">Back</a>
-      <a class="link-btn" href="index.html">Home</a>
-    </nav>
   </main>
   <script src="voice.js"></script>
   <script>
@@ -316,13 +312,6 @@
       showCard();
     }
 
-    // Back returns to the page the teacher came from (the teacher corner), not to Home
-    $("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
     $("start-btn").addEventListener("click", startGame);
     $("again-btn").addEventListener("click", () => show("setup"));
     $("guess-box").addEventListener("click", () => wordShown ? null : nextClue());
@@ -347,5 +336,6 @@
   <script src="guess-pdf.js"></script>
   <script src="bigscreen.js"></script>
   <script src="pwa.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>

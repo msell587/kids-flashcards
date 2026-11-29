@@ -104,10 +104,10 @@ body.flashcards .card #picture {
   cursor: pointer;
 }
 
-/* Top bar: Home on the left, the topic in the middle, the teacher's guide on the right */
+/* The topic name above the card (Back and Home are in the page bar added by nav.js) */
 .topbar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
   width: min(90vw, 460px);

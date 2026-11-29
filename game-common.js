@@ -18,14 +18,3 @@ function pick(list) {
 function say(text) {
   if (Voice.supported) Voice.speak(text);
 }
-
-// Back returns to the page the child came from, not always the topic page.
-// Call with the Back link; the link's own href is used when there is no history.
-function backToPrevious(button) {
-  button.addEventListener("click", event => {
-    if (history.length > 1) {
-      event.preventDefault();
-      history.back();
-    }
-  });
-}

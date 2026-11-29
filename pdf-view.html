@@ -106,11 +106,10 @@
     }
   </style>
 </head>
-<body>
+<body data-back="printables.html">
   <header class="bar">
     <h1 id="title">Printable sheet</h1>
     <nav>
-      <a href="#" id="back-btn">Back</a>
       <a class="primary" id="download-btn" href="#" download>Download PDF</a>
     </nav>
   </header>
@@ -246,12 +245,7 @@
       downloadBtn.remove();
       document.getElementById("fallback").hidden = false;
     }
-    document.getElementById("back-btn").addEventListener("click", event => {
-      if (history.length > 1) {
-        event.preventDefault();
-        history.back();
-      }
-    });
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>
