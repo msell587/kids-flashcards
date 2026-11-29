@@ -124,7 +124,10 @@
       color: var(--word);
       font-size: 16px;
     }
-    .options label { white-space: nowrap; }
+    .options label { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+    .options select { min-height: 44px; }
+    .options input[type="checkbox"] { width: 22px; height: 22px; margin: 0; }
+    .bar button { min-height: 44px; }
     .options select,
     .options input[type="text"] {
       font-family: inherit;

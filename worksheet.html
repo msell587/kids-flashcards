@@ -52,6 +52,14 @@
       outline: 3px solid var(--border);
       outline-offset: 2px;
     }
+    /* Big enough to tap */
+    .bar a,
+    .bar button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+    }
 
     /* The sheet itself */
     .sheet {
@@ -237,8 +245,10 @@
 
     document.title = topic.title + " · " + TYPES[type].label + " worksheet";
 
+    // Back (added by nav.js) returns to this topic's teacher's guide
+    document.body.dataset.back = "teacher.html?topic=" + topicKey;
+
     document.getElementById("bar").innerHTML =
-      '<a href="teacher.html?topic=' + topicKey + '">← Teacher\'s guide</a>' +
       Object.keys(TYPES).map(key =>
         '<a href="worksheet.html?topic=' + topicKey + '&type=' + key + '"' +
         (key === type ? ' aria-current="page"' : "") + ">" + TYPES[key].label + "</a>").join("") +

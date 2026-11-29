@@ -801,3 +801,29 @@ input[type="text"]:focus-visible {
   padding-left: 22px;
   line-height: 1.5;
 }
+
+/* Touch targets: everything people tap is at least 44px tall */
+.pill,
+.btn,
+.topic-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.topic-actions a {
+  padding: 8px 14px;
+}
+
+.topic-picker select {
+  min-height: 44px;
+}
+
+.howto summary,
+.save-section summary {
+  min-height: 44px;
+  padding: 8px 0;
+  box-sizing: border-box;
+}
