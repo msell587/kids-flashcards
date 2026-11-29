@@ -47,6 +47,7 @@ wordEl.after(revealButton);
 // The Spanish word under the English one, hidden with it in "Hide words" mode
 const spanishEl = document.createElement("p");
 spanishEl.className = "spanish-word";
+spanishEl.lang = "es";
 wordEl.after(spanishEl);
 
 // A short example sentence under the Spanish word, hidden with the word in "Hide words" mode

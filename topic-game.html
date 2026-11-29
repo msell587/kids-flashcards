@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -273,7 +273,10 @@
         picture: photoOf(card),
         options,
         answer: spanishCard ? card.es : card.word,
+        optionsLang: spanishCard ? "es" : "",
         explain: "Yes! " + card.word + " is " + (spanishCard ? card.es : card.word) + ".",
+        // The Spanish word inside the explanation, so it can be marked as Spanish
+        spanish: spanishCard ? card.es : "",
         say: "What is " + card.word + " in Spanish?"
       };
     }
@@ -291,7 +294,7 @@
         $("options").innerHTML = "";
       } else {
         $("pics").innerHTML = `<div class="pic-btn big"><img src="${q.picture}" alt=""></div>`;
-        $("options").innerHTML = q.options.map(o => `<button type="button" data-answer="${o}">${o}</button>`).join("");
+        $("options").innerHTML = q.options.map(o => `<button type="button" data-answer="${o}"${q.optionsLang ? ` lang="${q.optionsLang}"` : ""}>${o}</button>`).join("");
       }
       say(q.say);
     }
@@ -304,6 +307,14 @@
         right++;
         element.classList.add("right");
         $("explain").textContent = q.explain;
+        if (q.spanish) {
+          // "Yes! cat is gato." with "gato" marked as Spanish
+          const at = q.explain.lastIndexOf(q.spanish);
+          const word = document.createElement("span");
+          word.lang = "es";
+          word.textContent = q.spanish;
+          $("explain").replaceChildren(q.explain.slice(0, at), word, q.explain.slice(at + q.spanish.length));
+        }
         say(q.explain);
         finishTurn();
       } else {

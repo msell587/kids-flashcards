@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -278,7 +278,7 @@
       wordShown = true;
       clue = CLUES;
       drawClue();
-      $("word").innerHTML = item.word + "<small>" + item.es + "</small>";
+      $("word").innerHTML = item.word + '<small lang="es">' + item.es + "</small>";
       $("say-btn").disabled = true;
       celebrate();
       say("It's a " + item.word + "!");
