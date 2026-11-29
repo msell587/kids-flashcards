@@ -248,19 +248,56 @@
       font-size: 18px;
       line-height: 1.5;
     }
+    /* The heading is the toggle: tap it to open or close the box */
+    .how-to summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      cursor: pointer;
+      list-style: none;
+      border-radius: 12px;
+    }
+    .how-to summary::-webkit-details-marker {
+      display: none;
+    }
+    .how-to summary::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      margin-left: auto;
+      border-right: 3px solid var(--word);
+      border-bottom: 3px solid var(--word);
+      transform: rotate(45deg) translateY(-3px);
+      transition: transform 0.15s;
+    }
+    .how-to[open] summary::after {
+      transform: rotate(-135deg) translateY(-3px);
+    }
+    .how-to summary:focus-visible {
+      outline: 3px solid var(--word);
+      outline-offset: 3px;
+    }
     .how-to h2 {
-      margin: 0 0 6px 0;
+      margin: 0;
       font-size: 22px;
       font-weight: 800;
       color: var(--word-dark);
     }
     .how-to p {
-      margin: 0;
+      margin: 6px 0 0 0;
     }
     @media (max-width: 500px) {
       .how-to {
         font-size: 16px;
-        padding: 14px 16px;
+        padding: 8px 16px;
+        margin-bottom: 20px;
+      }
+      .how-to h2 {
+        font-size: 19px;
+      }
+      .how-to[open] {
+        padding-bottom: 14px;
       }
     }
     /* Teacher's section: the lesson, print and class game pages, above the topics */
@@ -365,10 +402,14 @@
       `<span class="letter" aria-hidden="true" style="animation-delay:${i * 0.09}s">${letter === " " ? "&nbsp;" : letter}</span>`
     ).join("");
   </script>
-  <section class="how-to" aria-labelledby="how-to-title">
-    <h2 id="how-to-title">How to use this site</h2>
+  <details class="how-to" id="how-to" open>
+    <summary><h2>How to use this site</h2></summary>
     <p>Pick a topic and go through the cards with your class: tap the picture or 🔊 to hear each word, and press Next to move on. Every card shows the Spanish word and a short sentence, and Options lets you hide them, shuffle the cards or play Hide words.</p>
-  </section>
+  </details>
+  <script>
+    // Phones (under 500px): start closed, so the topic tiles are on the first screen. Wider screens keep it open.
+    if (window.matchMedia("(max-width: 499.98px)").matches) document.getElementById("how-to").open = false;
+  </script>
   <h2 class="section-title">Nature and seasons</h2>
   <div class="topics">
     <a class="tile" href="animals.html" data-topic="animals">
