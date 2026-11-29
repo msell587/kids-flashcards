@@ -33,6 +33,7 @@ export async function fetchSheet(path, code = "", workerUrl = SHEET_WORKER_URL) 
   if (!data || !data.base64) {
     const error = new Error("Sheet request failed");
     error.status = data && data.error === "wrong code" ? 403 : response.status;
+    error.reason = data && data.error; // for example "not found"
     throw error;
   }
   const bytes = Uint8Array.from(atob(data.base64), char => char.charCodeAt(0));

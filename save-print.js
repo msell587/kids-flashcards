@@ -126,7 +126,9 @@ async function savePrintable(filename, removeSelector, options = {}) {
 
     pdf.save(filename);
   } catch (error) {
-    alert("Sorry, the PDF could not be made. Check your internet connection and try again.");
+    const text = "Sorry, the PDF couldn't be made. Check the internet connection and try again.";
+    if (window.showMessage) window.showMessage(text);
+    else alert(text);
   } finally {
     frame.remove();
   }

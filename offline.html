@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You're offline · Let's Learn!</title>
+  <meta name="theme-color" content="#2f6f9f">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    /* Shown by the service worker (sw.js) when a page that isn't saved on this device is opened offline */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      box-sizing: border-box;
+      color: var(--text);
+    }
+    .problem h1 {
+      margin: 8px 0 6px 0;
+      font-size: 26px;
+      color: var(--word-dark);
+    }
+  </style>
+</head>
+<body>
+  <script src="messages.js"></script>
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <main class="problem">
+    <div class="problem-icon" aria-hidden="true">📶</div>
+    <h1>You're offline</h1>
+    <p>This page isn't saved on this device yet. Connect to the internet and try again. Topics you've already opened still work without the internet.</p>
+    <div class="problem-actions">
+      <button type="button" class="problem-btn" onclick="location.reload()">Try again</button>
+      <a class="problem-btn secondary" href="index.html">Home</a>
+    </div>
+  </main>
+</body>
+</html>

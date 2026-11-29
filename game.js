@@ -4,6 +4,9 @@ const params = new URLSearchParams(location.search);
 const topicKey = TOPICS[params.get("topic")] ? params.get("topic") : "animals";
 const topic = TOPICS[topicKey];
 const canSpeak = Voice.supported;
+if (!canSpeak && window.showMessage) {
+  window.showMessage("This device can't read words aloud, so the game shows each word instead.", { link: { label: "Voice help", href: "voice-help.html" } });
+}
 
 let rounds = [];
 let round = 0;

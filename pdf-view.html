@@ -104,6 +104,7 @@
   </style>
 </head>
 <body data-back="printables.html">
+  <script src="messages.js"></script>
   <header class="bar">
     <h1 id="title">Printable sheet</h1>
     <nav>
@@ -118,8 +119,16 @@
       <p class="error" id="gate-error" role="alert"></p>
     </form>
     <p id="gate-checking" hidden>Loading the sheet…</p>
-    <p class="error" id="gate-load-error" role="alert" hidden>The sheet could not be loaded. Please try again later.</p>
     <p id="gate-off" hidden>Colouring sheets are not set up yet. Please try again later.</p>
+  </section>
+  <section class="problem" id="problem" role="alert" hidden>
+    <div class="problem-icon" id="problem-icon" aria-hidden="true"></div>
+    <h2 id="problem-title"></h2>
+    <p id="problem-text"></p>
+    <div class="problem-actions">
+      <button type="button" class="problem-btn" id="retry-btn">Try again</button>
+      <a class="problem-btn secondary" href="printables.html">Back to Printables</a>
+    </div>
   </section>
   <iframe class="viewer" id="viewer" title="Printable sheet"></iframe>
   <p class="fallback" id="fallback" hidden>
@@ -157,6 +166,32 @@
       try { sessionStorage.removeItem(STORED_CODE); } catch { /* nothing to clear */ }
     }
 
+    // What went wrong, in plain words, and what to do next
+    const PROBLEMS = {
+      offline: ["📶", "You're offline", "This sheet needs the internet. Connect, then press Try again."],
+      missing: ["🔍", "We couldn't find this sheet", "It may have been moved or renamed. Go back to Printables and choose another one."],
+      broken: ["😕", "The sheet didn't load", "Something went wrong on our side. Please try again in a minute."],
+      badlink: ["🔗", "This link doesn't open a sheet", "Go to Printables to choose a sheet to open or print."]
+    };
+    const problem = document.getElementById("problem");
+    function showProblem(kind) {
+      const [icon, title, text] = PROBLEMS[kind];
+      document.getElementById("problem-icon").textContent = icon;
+      document.getElementById("problem-title").textContent = title;
+      document.getElementById("problem-text").textContent = text;
+      // Trying again only helps when the internet or the server had a hiccup
+      document.getElementById("retry-btn").hidden = !(kind === "offline" || kind === "broken");
+      problem.hidden = false;
+      gate.hidden = true;
+      viewer.hidden = true;
+      downloadBtn.hidden = true;
+    }
+    function kindOf(error) {
+      if (!navigator.onLine || error.status === undefined) return "offline"; // the request never reached the server
+      if (error.reason === "not found" || error.status === 404) return "missing";
+      return "broken";
+    }
+
     // While a code is being checked, show "Checking the code…" instead of the code box
     function showChecking(checking) {
       gateChecking.textContent = "Checking the code…";
@@ -178,7 +213,7 @@
           gateForm.hidden = false;
           gateCode.focus();
         } else {
-          document.getElementById("gate-load-error").hidden = false;
+          showProblem(kindOf(error));
         }
       } finally {
         gateChecking.hidden = true;
@@ -195,6 +230,30 @@
       gate.hidden = true;
     }
 
+    async function openPublicSheet() {
+      try {
+        const response = await fetch(encodeURI(file), { method: "HEAD" });
+        if (!response.ok) {
+          showProblem(response.status === 404 ? "missing" : "broken");
+          return;
+        }
+        showSheet(encodeURI(file));
+      } catch (error) {
+        showProblem("offline");
+      }
+    }
+
+    // Try again: hide the note and load the sheet once more
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      problem.hidden = true;
+      if (isGatedSheet(file)) {
+        gate.hidden = false;
+        openSheet();
+      } else {
+        openPublicSheet();
+      }
+    });
+
     async function tryCode(code, fromStorage) {
       gateError.textContent = "";
       showChecking(true);
@@ -205,9 +264,11 @@
       } catch (error) {
         // Forget a saved code only when it is wrong, not when the network or the script has a hiccup
         if (fromStorage && error.status === 403) forgetCode();
-        gateError.textContent = error.status === 403
-          ? "That code is not right. Please check it and try again."
-          : "The sheet could not be loaded. Please try again later.";
+        if (error.status !== 403) {
+          showProblem(kindOf(error));
+          return;
+        }
+        gateError.textContent = "That code is not right. Please check it and try again.";
         gate.hidden = false;
       } finally {
         showChecking(false);
@@ -217,8 +278,8 @@
     if (allowed) {
       document.getElementById("title").textContent = name.replace(/\.pdf$/i, "");
       if (!isGatedSheet(file)) {
-        // Ordinary printables are public
-        showSheet(encodeURI(file));
+        // Ordinary printables are on this site: check the file is there before showing it
+        openPublicSheet();
       } else {
         // Coloring sheets are sent by the Google Apps Script, from a private Drive folder
         viewer.hidden = true;
@@ -238,9 +299,7 @@
       }
     } else {
       document.getElementById("title").textContent = "Sheet not found";
-      viewer.remove();
-      downloadBtn.remove();
-      document.getElementById("fallback").hidden = false;
+      showProblem("badlink");
     }
   </script>
   <script src="nav.js"></script>

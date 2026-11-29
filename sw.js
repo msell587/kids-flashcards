@@ -1,15 +1,15 @@
 // Offline support: saves every page, script and style on the device the first time the app is opened.
 // Each flashcard picture is saved the first time it is shown, so the first visit stays small.
 // Change VERSION when you change or remove pictures, so devices fetch them again.
-const VERSION = "v273";
+const VERSION = "v274";
 const CACHE = "lets-learn-" + VERSION;
 
 importScripts("topics.js");
 
 const APP_FILES = [
-  "./", "index.html", "teacher.html", "voice-help.html", "game.html", "season-game.html", "autumn-guess.html", "summer-guess.html", "spring-guess.html",  "winter-guess.html", "season-quiz.html","weather-sort.html","weather-quiz.html","weather-memory.html","weather-chart.html","clothes-game.html","weather-feelings-game.html","picture-guess.html","classroom-game.html", "colouring.html", "print.html", "worksheet.html",
+  "./", "index.html", "offline.html", "teacher.html", "voice-help.html", "game.html", "season-game.html", "autumn-guess.html", "summer-guess.html", "spring-guess.html",  "winter-guess.html", "season-quiz.html","weather-sort.html","weather-quiz.html","weather-memory.html","weather-chart.html","clothes-game.html","weather-feelings-game.html","picture-guess.html","classroom-game.html", "colouring.html", "print.html", "worksheet.html",
   "theme.css", "style.css", "game.css", "teacher.css",
-  "topics.js", "flashcards.js", "animals.js", "effects.js", "voice.js", "game.js", "teacher.js", "teacher-content.js", "colouring-scenes.js", "pwa.js", "nav.js", "game-common.js", "topic-picker.js", "save-print.js", "bigscreen.js", "guess-print.js", "guess-pdf.js",
+  "topics.js", "flashcards.js", "animals.js", "effects.js", "voice.js", "game.js", "teacher.js", "teacher-content.js", "colouring-scenes.js", "pwa.js", "nav.js", "messages.js", "game-common.js", "topic-picker.js", "save-print.js", "bigscreen.js", "guess-print.js", "guess-pdf.js",
   "fonts/nunito-latin-500-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/nunito-latin-800-normal.woff2",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"
 ];
@@ -76,7 +76,13 @@ self.addEventListener("fetch", event => {
       const saved = await cache.match(request, { ignoreSearch: true });
       if (saved) return saved;
       const late = await network;
-      return late || Response.error();
+      if (late) return late;
+      // A page that was never saved, opened offline: show a friendly page instead of the browser's error
+      if (request.mode === "navigate") {
+        const offline = await cache.match("offline.html");
+        if (offline) return offline;
+      }
+      return Response.error();
     })());
   } else {
     event.respondWith(

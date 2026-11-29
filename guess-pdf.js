@@ -287,7 +287,7 @@
       saveBlob(makePdf(title, pictures, SIZES[sizeKey], landscape), title + " (" + sizeKey + (landscape ? ", crosswise" : "") + ").pdf");
       dialog.close();
     } catch (error) {
-      count.textContent = "Sorry, the PDF could not be made. " + error.message;
+      count.textContent = "Sorry, the PDF couldn't be made. Check the internet connection and try again.";
     } finally {
       make.disabled = false;
       make.textContent = "Download PDF";

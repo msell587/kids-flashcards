@@ -71,8 +71,19 @@ const Voice = (() => {
 
   // options.queue: wait for anything already speaking instead of interrupting it
   // options.onEnd: called when the word has been said (or couldn't be)
+  // A friendly note (messages.js) when this device can't read words aloud, with a link to Voice help
+  function noVoice() {
+    const text = "This device can't read words aloud. Try Chrome, Edge or Safari.";
+    if (window.showMessage) window.showMessage(text, { id: "no-voice", link: { label: "Voice help", href: "voice-help.html" } });
+    else alert(text);
+  }
+  const VOICE_PROBLEMS = ["synthesis-unavailable", "synthesis-failed", "voice-unavailable", "language-unavailable", "audio-hardware", "audio-busy"];
+
   function speak(text, options = {}) {
-    if (!supported) return;
+    if (!supported) {
+      noVoice();
+      return;
+    }
     if (!options.queue) speechSynthesis.cancel();
     const s = settings();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -86,7 +97,15 @@ const Voice = (() => {
     utterance.rate = SPEEDS[s.speed] || SPEEDS.slow;
     utterance.pitch = PITCHES[s.pitch] || PITCHES.cheerful;
     if (options.onEnd) utterance.onend = utterance.onerror = options.onEnd;
+    // The device's speech engine failed (not just a word being interrupted by the next one)
+    utterance.addEventListener("error", event => {
+      if (VOICE_PROBLEMS.includes(event.error)) noVoice();
+    });
     speechSynthesis.speak(utterance);
+    // Some devices have speech but no voices installed, so nothing is heard: say so
+    setTimeout(() => {
+      if (speechSynthesis.getVoices().length === 0 && !speechSynthesis.speaking && !speechSynthesis.pending) noVoice();
+    }, 1500);
   }
 
   function praise() {
@@ -101,7 +120,7 @@ const Voice = (() => {
 
   function openPicker() {
     if (!supported) {
-      alert("This browser can't speak. Try Chrome, Edge or Safari.");
+      noVoice();
       return;
     }
     loadVoices();

@@ -413,6 +413,9 @@ pdfButton.addEventListener("click", () => {
   const script = document.createElement("script");
   script.src = "guess-pdf.js";
   script.onload = openChooser;
-  script.onerror = () => { pdfButton.textContent = "PDF not available"; };
+  script.onerror = () => {
+    script.remove(); // so the next tap tries again
+    if (window.showMessage) window.showMessage("The PDF maker didn't load. Check the internet connection and try again.");
+  };
   document.body.appendChild(script);
 });

@@ -364,3 +364,155 @@ body.big-screen .page-nav .nav-btn:not([data-big-screen]) {
   white-space: nowrap;
   border: 0;
 }
+
+/* Friendly messages (messages.js): a short note at the bottom of the screen, in the app's style */
+.message-tray {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(92vw, 540px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 18px;
+  border-left: 6px solid var(--border);
+  border-radius: 20px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lift);
+  color: var(--word-dark);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.message p {
+  flex: 1;
+  margin: 0;
+}
+
+.message a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--word);
+  font-weight: 800;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+
+.message-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.message-close:focus-visible,
+.message a:focus-visible {
+  outline: 3px solid var(--word);
+  outline-offset: 2px;
+}
+
+/* A friendly note in place of something that could not load (for example a colouring sheet) */
+.problem {
+  margin: 24px auto;
+  padding: 22px;
+  max-width: 460px;
+  width: calc(100% - 32px);
+  box-sizing: border-box;
+  border-radius: 24px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--word-dark);
+  text-align: center;
+}
+
+.problem[hidden] {
+  display: none;
+}
+
+.problem .problem-icon {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.problem h2 {
+  margin: 8px 0 6px 0;
+  font-size: 22px;
+}
+
+.problem p {
+  margin: 0 0 14px 0;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.problem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media print {
+  .message-tray {
+    display: none;
+  }
+}
+
+.problem-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 22px;
+  border: 3px solid var(--word);
+  border-radius: 999px;
+  background-color: var(--word);
+  box-shadow: none;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.problem-btn.secondary {
+  background-color: var(--surface);
+  color: var(--word);
+}
+
+.problem-btn[hidden] {
+  display: none;
+}
+
+.problem-btn:focus-visible {
+  outline: 3px solid var(--word);
+  outline-offset: 3px;
+}
