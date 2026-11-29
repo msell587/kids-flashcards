@@ -1,7 +1,7 @@
 // Offline support: saves every page, script and style on the device the first time the app is opened.
 // Each flashcard picture is saved the first time it is shown, so the first visit stays small.
 // Change VERSION when you change or remove pictures, so devices fetch them again.
-const VERSION = "v272";
+const VERSION = "v273";
 const CACHE = "lets-learn-" + VERSION;
 
 importScripts("topics.js");
@@ -10,8 +10,13 @@ const APP_FILES = [
   "./", "index.html", "teacher.html", "voice-help.html", "game.html", "season-game.html", "autumn-guess.html", "summer-guess.html", "spring-guess.html",  "winter-guess.html", "season-quiz.html","weather-sort.html","weather-quiz.html","weather-memory.html","weather-chart.html","clothes-game.html","weather-feelings-game.html","picture-guess.html","classroom-game.html", "colouring.html", "print.html", "worksheet.html",
   "theme.css", "style.css", "game.css", "teacher.css",
   "topics.js", "flashcards.js", "animals.js", "effects.js", "voice.js", "game.js", "teacher.js", "teacher-content.js", "colouring-scenes.js", "pwa.js", "nav.js", "game-common.js", "save-print.js", "bigscreen.js", "guess-print.js", "guess-pdf.js",
+  "fonts/nunito-latin-500-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/nunito-latin-800-normal.woff2",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"
 ];
+
+// The built site (dist/) gives CSS and fonts hashed names such as assets/theme-1a2b3c.css.
+// The build (vite.config.js) writes those names here, so they are saved for offline use too.
+const BUILT_ASSETS = [];
 
 // Topic pages are saved up front; their pictures are saved when first shown (see the fetch handler)
 function topicPages() {
@@ -22,7 +27,7 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
       .then(cache => Promise.all(
-        APP_FILES.concat(topicPages()).map(url =>
+        APP_FILES.concat(BUILT_ASSETS, topicPages()).map(url =>
           // Save each file on its own: one missing file should not stop the others being saved
           cache.add(encodeURI(url)).catch(() => {
             console.warn("Could not save for offline use:", url);

@@ -1,4 +1,30 @@
 /* Shared look for every page: colours, font and background. Each page's own stylesheet loads after this. */
+/* Nunito, served from this site (fonts/), so no request goes to Google and the font works offline.
+   Latin subset from Fontsource (@fontsource/nunito 5.3.0), SIL Open Font License: fonts/OFL.txt */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/nunito-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/nunito-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/nunito-latin-800-normal.woff2") format("woff2");
+}
+
 :root {
   --background: #fdf7ee;
   --surface: #ffffff;
