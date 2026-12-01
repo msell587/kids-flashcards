@@ -758,3 +758,78 @@ body.photos .card img {
 @keyframes move-slide { 0%, 100% { transform: none; } 50% { transform: translateX(22px); } }
 @keyframes move-tip { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-22deg); } }
 @keyframes move-dig { 0%, 100% { transform: none; } 25% { transform: translateY(14px) rotate(4deg); } 50% { transform: translateY(-10px) rotate(-6deg); } 75% { transform: translateY(8px) rotate(2deg); } }
+
+/* Desktop and big screens: the picture gets the room (at least as big as before the UX review), and
+   everything down to Options fits on a 1280x800 screen. The topic name shares the top row with Back. */
+@media (min-width: 501px) {
+  body.flashcards.has-page-nav {
+    padding-top: 64px;
+    padding-bottom: 12px;
+  }
+
+  /* The topic name sits in the top row, level with Back */
+  body.flashcards .topbar {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    min-height: 44px;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  body.flashcards .card {
+    height: min(64vh, 640px);
+    padding-top: 12px;
+  }
+
+  /* Topics without the Farm/Pets/Wild filters have room for a taller card */
+  body.flashcards:not(:has(.group-bar)) .card {
+    height: min(70vh, 700px);
+  }
+
+  body.flashcards:not(.hide-speaker) .card {
+    padding-bottom: 72px;
+  }
+
+  body.flashcards:not(.photos) .card #picture {
+    padding: 10px;
+  }
+
+  body.flashcards h1 {
+    height: 56px;
+    margin-bottom: 4px;
+  }
+
+  body.flashcards .spanish-word {
+    margin-top: 0;
+  }
+
+  body.flashcards .nav-buttons {
+    margin-top: 16px;
+  }
+
+  body.flashcards .tools {
+    margin-top: 12px;
+  }
+}
+
+/* Big screen (classroom) mode: only the card and its controls, as before the page bar was added.
+   The sentence keeps clear of the 🔊 button, so the card needs no extra room at the bottom. */
+body.classroom .page-nav {
+  display: none;
+}
+
+body.classroom.has-page-nav {
+  padding-top: 20px;
+}
+
+body.classroom.flashcards:not(.hide-speaker) .card {
+  padding-bottom: 20px;
+}
+
+body.classroom .card .spanish-word,
+body.classroom .card .example-sentence {
+  max-width: calc(100% - 200px);
+  margin-left: auto;
+  margin-right: auto;
+}

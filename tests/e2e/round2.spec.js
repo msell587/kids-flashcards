@@ -93,3 +93,23 @@ test("moving between pages logs no errors", async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+
+test("on a 1280x800 screen the picture is big and Options is visible without scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/animals.html");
+  await page.waitForTimeout(600); // let the card's entrance animation finish
+  const options = await page.locator("#options-btn").boundingBox();
+  expect(options.y + options.height).toBeLessThanOrEqual(800);
+  // The picture as drawn (object-fit: contain), at least as big as before the UX review (308x232)
+  const drawn = await page.locator("#picture").evaluate(img => {
+    const box = img.getBoundingClientRect();
+    const style = getComputedStyle(img);
+    const w = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const h = box.height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const width = Math.min(w, h * ratio);
+    return { width, height: width / ratio };
+  });
+  expect(drawn.width).toBeGreaterThanOrEqual(308);
+  expect(drawn.height).toBeGreaterThanOrEqual(232);
+});
