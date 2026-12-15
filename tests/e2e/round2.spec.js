@@ -36,7 +36,7 @@ test("Printables: choosing a topic hides the other topics, and All topics brings
   await expect(page.locator("#topic-grid")).toBeHidden();
   await expect(page.locator("#topic-heading")).toBeHidden();
   await expect(page.locator("#sheets-heading")).toHaveText("Printables for Christmas");
-  await expect(page.locator(".sheet-item h3", { hasText: "Christmas topic pack" })).toHaveCount(1);
+  await expect(page.locator(".sheet-item h3", { hasText: "Christmas colouring" })).toHaveCount(1);
   await page.getByRole("button", { name: "All topics" }).click();
   await expect(page.locator("#topic-grid")).toBeVisible();
   await expect(page.locator("#sheets")).toBeHidden();
