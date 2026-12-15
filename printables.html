@@ -33,8 +33,33 @@
       width: 100%;
       scroll-margin-top: 80px;
     }
-    .sheets[hidden] {
+    .sheets[hidden],
+    .pick-grid[hidden],
+    .pick-heading[hidden],
+    .print-setup > p[hidden],
+    .back-topics[hidden] {
       display: none;
+    }
+    /* "All topics": takes you back to the list of topics */
+    .back-topics {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+      margin: 6px 0 0 0;
+      padding: 8px 20px;
+      border: 3px solid var(--word);
+      border-radius: 999px;
+      background-color: #fff;
+      color: var(--word);
+      font-family: var(--font);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .back-topics:focus-visible {
+      outline: 3px solid var(--word);
+      outline-offset: 3px;
     }
     .sheet-grid {
       display: grid;
@@ -116,10 +141,11 @@
     <div class="print-setup">
       <div class="big-emoji">🖨️</div>
       <h1>Printables</h1>
-      <p>Choose a topic, then a sheet to open or print.</p>
+      <p id="intro">Choose a topic, then a sheet to open or print.</p>
       <h2 class="pick-heading" id="topic-heading">Choose a topic</h2>
       <div class="pick-grid" id="topic-grid" role="group" aria-labelledby="topic-heading"></div>
       <section class="sheets" id="sheets" aria-labelledby="sheets-heading" hidden>
+        <button type="button" class="back-topics" id="back-topics">← All topics</button>
         <h2 class="pick-heading" id="sheets-heading" tabindex="-1"></h2>
         <div class="sheet-grid" id="sheet-grid"></div>
       </section>
@@ -235,6 +261,10 @@
     const sheets = document.getElementById("sheets");
     const sheetsHeading = document.getElementById("sheets-heading");
     const sheetGrid = document.getElementById("sheet-grid");
+    const topicHeading = document.getElementById("topic-heading");
+    const intro = document.getElementById("intro");
+    const backButton = document.getElementById("back-topics");
+    let chosenId = "";
     const esc = TopicPicker.escapeHtml;
 
     function sheetCard(sheet) {
@@ -259,12 +289,29 @@
       const group = groups.find(g => g.id === id);
       if (!group) return;
       TopicPicker.mark(topicGrid, id);
+      chosenId = id;
+      // Only the chosen topic and its printables stay on the page
+      topicHeading.hidden = true;
+      topicGrid.hidden = true;
+      intro.hidden = true;
       sheetsHeading.textContent = "Printables for " + group.title;
       sheetGrid.innerHTML = group.sheets.map(sheetCard).join("");
       history.replaceState(null, "", "?topic=" + encodeURIComponent(id));
       if (moveFocus) TopicPicker.reveal(sheets, sheetsHeading);
       else TopicPicker.show(sheets);
     }
+
+    // "All topics": show the list of topics again and hide the printables
+    backButton.addEventListener("click", () => {
+      sheets.hidden = true;
+      topicHeading.hidden = false;
+      topicGrid.hidden = false;
+      intro.hidden = false;
+      history.replaceState(null, "", location.pathname);
+      window.scrollTo(0, 0);
+      const card = [...topicGrid.querySelectorAll(".pick-card")].find(c => c.dataset.id === chosenId);
+      if (card) card.focus({ preventScroll: true });
+    });
 
     TopicPicker.topics(topicGrid, groups.map(group => ({
       id: group.id,

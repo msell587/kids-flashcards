@@ -30,6 +30,22 @@ test("Printables: topic cards first, then the sheets, all by keyboard", async ({
   await expect(page.locator(".sheet-item")).toHaveCount(4);
 });
 
+test("Printables: choosing a topic hides the other topics, and All topics brings them back", async ({ page }) => {
+  await page.goto("/printables.html");
+  await page.getByRole("button", { name: "Christmas" }).click();
+  await expect(page.locator("#topic-grid")).toBeHidden();
+  await expect(page.locator("#topic-heading")).toBeHidden();
+  await expect(page.locator("#sheets-heading")).toHaveText("Printables for Christmas");
+  await expect(page.locator(".sheet-item h3", { hasText: "Christmas topic pack" })).toHaveCount(1);
+  await page.getByRole("button", { name: "All topics" }).click();
+  await expect(page.locator("#topic-grid")).toBeVisible();
+  await expect(page.locator("#sheets")).toBeHidden();
+  // a link that names a topic opens with only that topic showing
+  await page.goto("/printables.html?topic=christmas");
+  await expect(page.locator("#topic-grid")).toBeHidden();
+  await expect(page.locator("#sheets")).toBeVisible();
+});
+
 test("Class games: nothing is chosen until a topic is picked; a link can name one", async ({ page }) => {
   await page.goto("/classroom-game.html");
   await expect(page.locator("#game-choices")).toBeHidden();
