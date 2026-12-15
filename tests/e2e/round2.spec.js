@@ -27,7 +27,7 @@ test("Printables: topic cards first, then the sheets, all by keyboard", async ({
   await page.keyboard.press("Enter");
   await expect(page.locator("#sheets")).toBeVisible();
   await expect(page.locator("#sheets-heading")).toBeFocused();
-  await expect(page.locator(".sheet-item")).toHaveCount(4);
+  await expect(page.locator(".sheet-item")).toHaveCount(5);
 });
 
 test("Printables: choosing a topic hides the other topics, and All topics brings them back", async ({ page }) => {
